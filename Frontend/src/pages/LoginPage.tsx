@@ -23,10 +23,10 @@ const LoginPage = () => {
 
   const loginHandler = async(e:any)=>{
     e.preventDefault()
-    const res = await login(email,password)
+    const res = await login(email,password,navigate)
     const result= await tokenCheck()
     setAuthUser(result)
-    navigate('/')
+    
   }
 
 

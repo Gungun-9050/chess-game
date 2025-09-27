@@ -1,12 +1,13 @@
 import toast from "react-hot-toast"
 
 
-export const login = async(email:string, password:string)=>{
+export const login = async(email:string, password:string,navigate:any)=>{
     const res = await fetch("http://localhost:3000/auth/login",{
         headers:{'Content-Type': 'application/json'},
         method:'POST',
         body:JSON.stringify({email,password}),
         credentials:'include'
+        
     })
 
     
@@ -17,6 +18,7 @@ export const login = async(email:string, password:string)=>{
     }
     const data = await res.json()
     toast.success(data.message) 
+    navigate("/")
     return await res.json()
 }
 
